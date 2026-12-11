@@ -54,7 +54,7 @@ defmodule Appsignal do
     attach_phoenix()
 
     # The reloader stops last, after the OpenTelemetry branches it restarts,
-    # and those stop after the processes that end spans. The keeper stops
+    # and those stop after the processes that end spans and log lines. The keeper stops
     # before the branches it keeps, so it only sees a branch stop when it
     # fails.
     children =

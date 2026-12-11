@@ -13,6 +13,15 @@ defmodule AppsignalTest.OTLP do
         do: span
   end
 
+  @doc "The log records in the log export `requests`, in order."
+  def logs(requests) do
+    for %{resource_logs: resource_logs} <- requests,
+        %{scope_logs: scope_logs} <- resource_logs,
+        %{log_records: records} <- scope_logs,
+        record <- records,
+        do: record
+  end
+
   @doc """
   The attributes of the first resource in the trace, metric or log export
   `requests`, by key, as `{type, value}`. An array's value is the list of its
@@ -51,7 +60,7 @@ defmodule AppsignalTest.OTLP do
     for %{value: {_type, value}} = point <- points, do: {value, attributes(point)}
   end
 
-  @doc "The attributes of a resource or data point, by key."
+  @doc "The attributes of a resource, data point or log record, by key."
   def attributes(%{attributes: attributes}) do
     Map.new(attributes, fn %{key: key, value: %{value: {_type, value}}} -> {key, value} end)
   end
