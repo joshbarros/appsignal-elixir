@@ -503,6 +503,7 @@ defmodule Appsignal.Config do
     Nif.env_put("_APPSIGNAL_SEND_SESSION_DATA", to_string(config[:send_session_data]))
     Nif.env_put("_APPSIGNAL_STATSD_PORT", to_string(config[:statsd_port]))
     Nif.env_put("_APPSIGNAL_NGINX_PORT", to_string(config[:nginx_port]))
+    Nif.env_put("_APPSIGNAL_OTP_APP", to_string(config[:otp_app]))
     Nif.env_put("_APPSIGNAL_RUNNING_IN_CONTAINER", to_string(config[:running_in_container]))
     Nif.env_put("_APPSIGNAL_TRANSACTION_DEBUG_MODE", to_string(config[:transaction_debug_mode]))
     Nif.env_put("_APPSIGNAL_WORKING_DIRECTORY_PATH", to_string(config[:working_directory_path]))

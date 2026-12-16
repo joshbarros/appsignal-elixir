@@ -1262,6 +1262,7 @@ defmodule Appsignal.ConfigTest do
       assert Nif.env_get("_APPSIGNAL_RUNNING_IN_CONTAINER") == ~c""
       assert Nif.env_get("_APPSIGNAL_STATSD_PORT") == ~c""
       assert Nif.env_get("_APPSIGNAL_NGINX_PORT") == ~c""
+      assert Nif.env_get("_APPSIGNAL_OTP_APP") == ~c""
       assert Nif.env_get("_APP_REVISION") == ~c""
     end
 
@@ -1318,7 +1319,8 @@ defmodule Appsignal.ConfigTest do
           filter_parameters: ["password", "confirm_password"],
           filter_session_data: ["key1", "key2"],
           statsd_port: "3000",
-          nginx_port: "1234"
+          nginx_port: "1234",
+          otp_app: :example
         },
         fn ->
           without_logger(&write_to_environment/0)
@@ -1366,6 +1368,7 @@ defmodule Appsignal.ConfigTest do
           assert Nif.env_get("_APPSIGNAL_SEND_ENVIRONMENT_METADATA") == ~c"true"
           assert Nif.env_get("_APPSIGNAL_STATSD_PORT") == ~c"3000"
           assert Nif.env_get("_APPSIGNAL_NGINX_PORT") == ~c"1234"
+          assert Nif.env_get("_APPSIGNAL_OTP_APP") == ~c"example"
           assert Nif.env_get("_APP_REVISION") == ~c"03bd9e"
         end
       )
